@@ -217,8 +217,8 @@
       margin-top: 24px;
     }
 
-    [data-lang] { display: none; }
-    [data-lang].visible { display: block; }
+    .lang-block { display: none; }
+    .lang-block.visible { display: block; }
   </style>
 </head>
 <body>
@@ -233,13 +233,12 @@
           </div>
         </div>
         <div class="lang-switch">
-          <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
-          <button class="lang-btn" id="btn-tr" onclick="setLang('tr')">Türkçe</button>
+          <button type="button" class="lang-btn active" id="btn-en" onclick="switchLang('en')">English</button>
+          <button type="button" class="lang-btn" id="btn-tr" onclick="switchLang('tr')">Türkçe</button>
         </div>
       </div>
 
-      <!-- ENGLISH HEADER -->
-      <div data-lang="en" class="visible">
+      <div id="header-en" class="lang-block visible">
         <h1>Privacy Policy</h1>
         <div class="updated">Last Updated: December 3, 2026</div>
         <div class="badges">
@@ -248,8 +247,7 @@
         </div>
       </div>
 
-      <!-- TURKISH HEADER -->
-      <div data-lang="tr">
+      <div id="header-tr" class="lang-block">
         <h1>Gizlilik Politikası</h1>
         <div class="updated">Son Güncelleme: 3 Aralık 2026</div>
         <div class="badges">
@@ -259,8 +257,7 @@
       </div>
     </header>
 
-    <!-- ENGLISH CONTENT -->
-    <main data-lang="en" class="visible">
+    <main id="body-en" class="lang-block visible">
       <section>
         <h2>1. Age Restriction (+18) & App Scope</h2>
         <p><strong>Earn Money</strong> is strictly for users aged <strong>18 and older (+18)</strong>; individuals under 18 may not use the app or submit personal data. Note that the app operates as an entertainment simulation and does not provide money withdrawals.</p>
@@ -309,8 +306,71 @@
       </section>
     </main>
 
-    <!-- TURKISH CONTENT -->
-    <main data-lang="tr">
+    <main id="body-tr" class="lang-block">
       <section>
         <h2>1. Yaş Sınırı (+18) ve Uygulama Kapsamı</h2>
-        <p><strong>Earn Money</strong> yalnızca <strong>18
+        <p><strong>Earn Money</strong> yalnızca <strong>18 yaş ve üzeri (+18)</strong> kullanıcılar içindir; 18 yaşından küçüklerin uygulamayı kullanması veya kişisel bilgi paylaşması yasaktır. Uygulama eğlence amaçlı bir simülasyon olarak çalışır ve para çekmeye olanak sağlamaz.</p>
+      </section>
+
+      <section>
+        <h2>2. Toplanan Bilgiler</h2>
+        <ul>
+          <li><strong>Hesap ve Aktivite Verileri:</strong> Uygulama içi kullanım kayıtları, tamamlanan işlemler ve bakiye/ödül geçmişine ilişkin bilgiler.</li>
+          <li><strong>Cihaz ve Teknik Veriler:</strong> Hizmetin kararlılığı ve performansı için cihaz modeli, işletim sistemi sürümü, uygulama sürümü ve hata kayıtları işlenebilir.</li>
+          <li><strong>İletişim Bilgileri:</strong> Destek talebiyle e-posta gönderdiğinizde e-posta adresiniz ve mesaj içeriğiniz talebinizi yanıtlamak için kullanılır.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Finansal ve Ödeme Bilgileri</h2>
+        <p>Ödeme veya ödül talebi süreçlerinde, ilgili kurallar ve güvenlik/doğrulama adımları kapsamında gerekli hesap ve ödeme bilgileri işlenebilir.</p>
+      </section>
+
+      <section>
+        <h2>4. Verilerin Paylaşımı ve Güvenliği</h2>
+        <ul>
+          <li>Kişisel verileriniz üçüncü taraflara satılmaz.</li>
+          <li>Hizmet altyapısı sağlayıcılarıyla, yasal yükümlülükler kapsamında veya kötüye kullanım/dolandırıcılığı önlemek amacıyla paylaşım yapılabilir.</li>
+          <li>Verilerin yetkisiz erişime veya kayba karşı korunması için uygun teknik ve idari önlemler uygulanır.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Saklama Süresi ve Haklarınız</h2>
+        <p>Veriler hizmet sunumu, hesap yönetimi ve yasal yükümlülükler doğrultusunda gerekli süre boyunca saklanır. Verilerinize erişim, düzeltme veya silme talepleriniz için bizimle iletişime geçebilirsiniz.</p>
+      </section>
+
+      <section>
+        <h2>6. Politika Değişiklikleri</h2>
+        <p>Bu Gizlilik Politikası zaman zaman güncellenebilir. Güncel metin bu sayfada yayımlandığı tarihte geçerli olur.</p>
+      </section>
+
+      <section>
+        <h2>7. İletişim</h2>
+        <p>Gizlilik politikası ile ilgili soru ve talepleriniz için bizimle iletişime geçebilirsiniz:</p>
+        <div class="contact-box">
+          <span><strong>Uygulama:</strong> Earn Money</span>
+          <a class="mail-link" href="mailto:melihkaplanboun@gmail.com">melihkaplanboun@gmail.com</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 Earn Money — +18
+    </footer>
+  </div>
+
+  <script>
+    function switchLang(lang) {
+      var isTr = lang === 'tr';
+      document.getElementById('header-en').classList.toggle('visible', !isTr);
+      document.getElementById('body-en').classList.toggle('visible', !isTr);
+      document.getElementById('header-tr').classList.toggle('visible', isTr);
+      document.getElementById('body-tr').classList.toggle('visible', isTr);
+      document.getElementById('btn-en').classList.toggle('active', !isTr);
+      document.getElementById('btn-tr').classList.toggle('active', isTr);
+      document.documentElement.lang = lang;
+    }
+  </script>
+</body>
+</html>
