@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy / Gizlilik Politikası — Earn Money</title>
+  <title>Privacy Policy — Earn Money</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -38,15 +38,23 @@
       border: 1px solid var(--card-border);
       border-radius: 20px;
       padding: 28px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 18px;
     }
 
     .logo {
@@ -72,8 +80,33 @@
       color: var(--muted);
     }
 
+    .lang-switch {
+      display: inline-flex;
+      background: #0f172a;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #052e16;
+    }
+
     h1 {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 800;
       letter-spacing: -0.02em;
       margin-bottom: 6px;
@@ -113,19 +146,6 @@
       border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
-    .lang-banner {
-      margin: 28px 0 14px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #6ee7b7;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
     section {
       background: var(--card);
       border: 1px solid var(--card-border);
@@ -139,6 +159,9 @@
       font-weight: 700;
       color: #fff;
       margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     p {
@@ -191,12 +214,163 @@
       text-align: center;
       color: var(--muted);
       font-size: 13px;
-      margin-top: 28px;
+      margin-top: 24px;
     }
+
+    .lang-block { display: none; }
+    .lang-block.visible { display: block; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="brand">
-        <div class="
+      <div class="top-bar">
+        <div class="brand">
+          <div class="logo">$</div>
+          <div>
+            <div class="brand-name">Earn Money</div>
+            <div class="brand-sub">Official App Policy</div>
+          </div>
+        </div>
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" id="btn-en" onclick="switchLang('en')">English</button>
+          <button type="button" class="lang-btn" id="btn-tr" onclick="switchLang('tr')">Türkçe</button>
+        </div>
+      </div>
+
+      <div id="header-en" class="lang-block visible">
+        <h1>Privacy Policy</h1>
+        <div class="updated">Last Updated: December 3, 2026</div>
+        <div class="badges">
+          <span class="badge badge-18">🔞 +18 Adults Only</span>
+          <span class="badge badge-safe">🔒 Data Protection</span>
+        </div>
+      </div>
+
+      <div id="header-tr" class="lang-block">
+        <h1>Gizlilik Politikası</h1>
+        <div class="updated">Son Güncelleme: 3 Aralık 2026</div>
+        <div class="badges">
+          <span class="badge badge-18">🔞 Yalnızca +18</span>
+          <span class="badge badge-safe">🔒 Veri Koruması</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="body-en" class="lang-block visible">
+      <section>
+        <h2>1. Age Restriction (+18) & App Scope</h2>
+        <p><strong>Earn Money</strong> is strictly for users aged <strong>18 and older (+18)</strong>; individuals under 18 may not use the app or submit personal data. Note that the app operates as an entertainment simulation and does not provide money withdrawals.</p>
+      </section>
+
+      <section>
+        <h2>2. Information We Collect</h2>
+        <ul>
+          <li><strong>Account & Activity Data:</strong> Information related to your account usage, completed tasks, and reward/balance records within the Application.</li>
+          <li><strong>Device & Technical Data:</strong> Device model, operating system version, app version, crash reports, and performance diagnostics used to keep the service reliable.</li>
+          <li><strong>Support Communications:</strong> When you contact us via email, we process your email address and inquiry details to assist you.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Financial & Payout Details</h2>
+        <p>Where payout or reward redemption features are referenced, necessary account verification and payment destination details may be processed in accordance with applicable rules and verification checks.</p>
+      </section>
+
+      <section>
+        <h2>4. Data Sharing & Security</h2>
+        <ul>
+          <li>We do not sell personal data to third parties.</li>
+          <li>Data may be shared with service providers supporting app operations, when required by law, or to prevent fraud and abuse.</li>
+          <li>Technical and organizational safeguards are applied to protect user information against unauthorized access or loss.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Data Retention & Your Rights</h2>
+        <p>We retain personal information only as long as necessary for service delivery, account management, or legal compliance. You may contact us to request access to, correction of, or deletion of your information.</p>
+      </section>
+
+      <section>
+        <h2>6. Policy Updates</h2>
+        <p>This Privacy Policy may be updated periodically. Changes take effect upon publication on this page.</p>
+      </section>
+
+      <section>
+        <h2>7. Contact Us</h2>
+        <p>If you have questions or requests regarding this Privacy Policy, please contact:</p>
+        <div class="contact-box">
+          <span><strong>Application:</strong> Earn Money</span>
+          <a class="mail-link" href="mailto:melihkaplanboun@gmail.com">melihkaplanboun@gmail.com</a>
+        </div>
+      </section>
+    </main>
+
+    <main id="body-tr" class="lang-block">
+      <section>
+        <h2>1. Yaş Sınırı (+18) ve Uygulama Kapsamı</h2>
+        <p><strong>Earn Money</strong> yalnızca <strong>18 yaş ve üzeri (+18)</strong> kullanıcılar içindir; 18 yaşından küçüklerin uygulamayı kullanması veya kişisel bilgi paylaşması yasaktır. Uygulama eğlence amaçlı bir simülasyon olarak çalışır ve para çekmeye olanak sağlamaz.</p>
+      </section>
+
+      <section>
+        <h2>2. Toplanan Bilgiler</h2>
+        <ul>
+          <li><strong>Hesap ve Aktivite Verileri:</strong> Uygulama içi kullanım kayıtları, tamamlanan işlemler ve bakiye/ödül geçmişine ilişkin bilgiler.</li>
+          <li><strong>Cihaz ve Teknik Veriler:</strong> Hizmetin kararlılığı ve performansı için cihaz modeli, işletim sistemi sürümü, uygulama sürümü ve hata kayıtları işlenebilir.</li>
+          <li><strong>İletişim Bilgileri:</strong> Destek talebiyle e-posta gönderdiğinizde e-posta adresiniz ve mesaj içeriğiniz talebinizi yanıtlamak için kullanılır.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Finansal ve Ödeme Bilgileri</h2>
+        <p>Ödeme veya ödül talebi süreçlerinde, ilgili kurallar ve güvenlik/doğrulama adımları kapsamında gerekli hesap ve ödeme bilgileri işlenebilir.</p>
+      </section>
+
+      <section>
+        <h2>4. Verilerin Paylaşımı ve Güvenliği</h2>
+        <ul>
+          <li>Kişisel verileriniz üçüncü taraflara satılmaz.</li>
+          <li>Hizmet altyapısı sağlayıcılarıyla, yasal yükümlülükler kapsamında veya kötüye kullanım/dolandırıcılığı önlemek amacıyla paylaşım yapılabilir.</li>
+          <li>Verilerin yetkisiz erişime veya kayba karşı korunması için uygun teknik ve idari önlemler uygulanır.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Saklama Süresi ve Haklarınız</h2>
+        <p>Veriler hizmet sunumu, hesap yönetimi ve yasal yükümlülükler doğrultusunda gerekli süre boyunca saklanır. Verilerinize erişim, düzeltme veya silme talepleriniz için bizimle iletişime geçebilirsiniz.</p>
+      </section>
+
+      <section>
+        <h2>6. Politika Değişiklikleri</h2>
+        <p>Bu Gizlilik Politikası zaman zaman güncellenebilir. Güncel metin bu sayfada yayımlandığı tarihte geçerli olur.</p>
+      </section>
+
+      <section>
+        <h2>7. İletişim</h2>
+        <p>Gizlilik politikası ile ilgili soru ve talepleriniz için bizimle iletişime geçebilirsiniz:</p>
+        <div class="contact-box">
+          <span><strong>Uygulama:</strong> Earn Money</span>
+          <a class="mail-link" href="mailto:melihkaplanboun@gmail.com">melihkaplanboun@gmail.com</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 Earn Money — +18
+    </footer>
+  </div>
+
+  <script>
+    function switchLang(lang) {
+      var isTr = lang === 'tr';
+      document.getElementById('header-en').classList.toggle('visible', !isTr);
+      document.getElementById('body-en').classList.toggle('visible', !isTr);
+      document.getElementById('header-tr').classList.toggle('visible', isTr);
+      document.getElementById('body-tr').classList.toggle('visible', isTr);
+      document.getElementById('btn-en').classList.toggle('active', !isTr);
+      document.getElementById('btn-tr').classList.toggle('active', isTr);
+      document.documentElement.lang = lang;
+    }
+  </script>
+</body>
+</html>
